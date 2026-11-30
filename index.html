@@ -71,6 +71,59 @@
     border-radius:10px; transition:transform .35s ease; z-index:10;
   }
   .badge-toast.show{ transform:translate(-50%,0); }
+
+  /* ================= Sea chart + Captain's log (added) ================= */
+  .section-title{ font-family:Georgia,"Palatino Linotype",serif; color:var(--paper); font-size:22px; margin:0 0 4px; }
+  .section-sub{ color:var(--brass-light); font-size:14px; margin:0 0 14px; line-height:1.45; }
+  .scoreboard .slash{ color:var(--brass-light); font-weight:600; }
+
+  .log{ background:var(--paper); border:1px solid var(--paper-line); border-radius:var(--radius); padding:16px 16px 14px; margin-bottom:22px; }
+  .rank-row{ display:flex; align-items:center; gap:12px; }
+  .rank-icon{ font-size:40px; line-height:1; }
+  .rank-name{ font-family:Georgia,"Palatino Linotype",serif; font-size:22px; color:var(--navy); margin:0; }
+  .rank-next{ font-size:13.5px; color:var(--ink-soft); margin:2px 0 0; line-height:1.4; }
+  .voyage-line{ display:flex; align-items:center; gap:8px; margin:20px 0 6px; }
+  .voyage-line .end{ font-size:20px; flex:0 0 auto; }
+  .sea-bar{ position:relative; flex:1; height:22px; border-radius:11px; background:linear-gradient(#cfe5ec,#9cc6d4); box-shadow:inset 0 2px 4px rgba(0,0,0,.18); }
+  .sea-trail{ position:absolute; left:0; top:0; bottom:0; border-radius:11px; background:repeating-linear-gradient(90deg,#C9A24B 0 10px,#E4C77C 10px 20px); opacity:.9; transition:width .6s ease; }
+  .sea-ship{ position:absolute; top:-12px; font-size:34px; line-height:1; transform:translateX(-50%); transition:left .6s ease; filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+  .voyage-nums{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:14px; font-weight:700; color:var(--navy); margin-top:10px; }
+  .voyage-nums span.pill{ background:#EAF3F0; border:1px solid #cfe2dc; border-radius:999px; padding:5px 12px; }
+
+  .chart-wrap{ margin-bottom:26px; }
+  .chart-frame{ max-width:640px; margin:0 auto; border:3px solid var(--brass); border-radius:14px; overflow:hidden; background:#EFE6CB; box-shadow:0 6px 18px rgba(0,0,0,.4); }
+  .chart-frame svg{ display:block; width:100%; height:auto; touch-action:manipulation; }
+  .island{ cursor:pointer; outline:none; }
+  .island:focus-visible .coast{ stroke:var(--coral); stroke-width:5; }
+  .route-hit{ cursor:pointer; outline:none; }
+  .route-hit:focus-visible circle.chip{ stroke:var(--coral); stroke-width:4; }
+  .legend{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px auto 0; max-width:640px; }
+  .legend span{ font-size:12.5px; color:var(--paper); background:rgba(255,255,255,0.08); border:1px solid rgba(228,199,124,0.3); border-radius:999px; padding:5px 11px; }
+
+  .linkcard{ max-width:640px; margin:14px auto 0; background:var(--paper); border:2px dashed var(--brass); border-radius:var(--radius); padding:14px 16px; }
+  .linkcard .lk-title{ font-family:Georgia,"Palatino Linotype",serif; font-size:19px; color:var(--navy); margin:0 0 2px; }
+  .linkcard .lk-pair{ font-size:14.5px; font-weight:700; color:var(--ocean); margin:0 0 8px; }
+  .linkcard p{ margin:0 0 10px; font-size:15px; line-height:1.5; color:var(--ink); }
+  .linkcard .lk-status{ font-size:14px; font-weight:700; margin:0 0 10px; }
+  .linkcard .lk-status.ok{ color:var(--success); }
+  .linkcard .lk-status.wait{ color:#9a6b12; }
+  .lk-go{ display:flex; gap:8px; flex-wrap:wrap; }
+  .lk-go button, .lk-go a{ font:inherit; font-size:14px; font-weight:700; color:var(--navy); background:var(--brass-light); border:0; border-radius:999px; padding:9px 14px; cursor:pointer; text-decoration:none; }
+  .lk-hint{ text-align:center; color:var(--ink-soft); font-size:15px; margin:0; }
+
+  .mini-bar{ height:8px; margin:0 16px 14px; background:#E4DCC4; border-radius:4px; overflow:hidden; }
+  .mini-bar span{ display:block; height:100%; border-radius:4px; transition:width .5s ease; }
+  details[open] .mini-bar{ display:none; }
+  .book.flash{ animation:flashBook 1.4s ease; }
+  @keyframes flashBook{ 0%,100%{ box-shadow:0 0 0 0 rgba(201,162,75,0);} 25%{ box-shadow:0 0 0 6px rgba(228,199,124,.9);} }
+  .all-title{ margin-top:6px; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .sea-ship{ animation:bob 2.6s ease-in-out infinite; }
+    @keyframes bob{ 0%,100%{ margin-top:0; } 50%{ margin-top:-4px; } }
+    .flag-wave{ animation:wave 1.8s ease-in-out infinite; transform-box:fill-box; transform-origin:0 100%; }
+    @keyframes wave{ 0%,100%{ transform:rotate(-4deg);} 50%{ transform:rotate(5deg);} }
+  }
 </style>
 </head>
 <body>
@@ -80,7 +133,7 @@
   <p class="subtitle">Pick a world. Every idea connects to another.</p>
   <div class="scoreboard">
     <span>🔔 <span class="big" id="total-xp">0</span> XP</span>
-    <span>✅ <span class="big" id="total-done">0</span> pages done</span>
+    <span>✅ <span class="big" id="total-done">0</span><span class="slash"> / </span><span class="big" id="total-all">0</span> pages done</span>
   </div>
   <p style="margin:14px 0 0;">
     <a href="sketchbook-gallery.html" style="color:var(--brass-light); font-size:13px; font-weight:700; text-decoration:none; border:1px solid rgba(228,199,124,0.5); border-radius:999px; padding:6px 16px;">
@@ -90,6 +143,46 @@
 </header>
 
 <main>
+
+  <section class="log" aria-label="Captain's log">
+    <div class="rank-row">
+      <div class="rank-icon" id="rank-icon">⚓</div>
+      <div>
+        <p class="rank-name" id="rank-name">Cabin Kid</p>
+        <p class="rank-next" id="rank-next"></p>
+      </div>
+    </div>
+    <div class="voyage-line">
+      <span class="end" aria-hidden="true">⚓</span>
+      <div class="sea-bar" role="img" aria-label="Voyage progress">
+        <div class="sea-trail" id="sea-trail"></div>
+        <div class="sea-ship" id="sea-ship">🚢</div>
+      </div>
+      <span class="end" aria-hidden="true">🏆</span>
+    </div>
+    <div class="voyage-nums">
+      <span class="pill" id="v-pages"></span>
+      <span class="pill" id="v-islands"></span>
+    </div>
+  </section>
+
+  <section class="chart-wrap">
+    <h2 class="section-title">🗺️ Sea Chart</h2>
+    <p class="section-sub">Each island is a sketchbook. Finish pages to colour it in. Finish them ALL to plant your flag! 🚩<br>Tap an island to open it. Tap a 🔗 to see the idea two islands share.</p>
+    <div class="chart-frame">
+      <svg id="chart" viewBox="0 0 700 990" role="group" aria-label="Sea chart of all sketchbook islands"></svg>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span>☁️ not visited yet</span>
+      <span>🎨 colour = pages done</span>
+      <span>🚩 conquered!</span>
+      <span>🌉 gold bridge = both islands visited</span>
+    </div>
+    <div class="linkcard" id="linkcard" aria-live="polite"></div>
+  </section>
+
+  <h2 class="section-title all-title">📚 All the sketchbooks</h2>
+  <p class="section-sub">Open a book to see every page. ✅ done · 🟡 started · ⬜ not yet</p>
   <div class="grid" id="book-grid"></div>
 </main>
 
@@ -307,6 +400,63 @@ var BOOKS = [
   }
 ];
 
+/* ---------------------------------------------------------------------
+   SEA CHART settings (added). One entry per book id in BOOKS.
+   x,y = where the island sits on the chart (chart is 700 wide x 990 tall).
+   A book with no entry here still works: it gets parked on a spare island
+   at the bottom of the chart automatically.
+--------------------------------------------------------------------- */
+var CHART = {
+  titanic:     { short: "Titanic",   x: 140, y: 120, color: "#4F8FBF" },
+  ocean:       { short: "Ocean",     x: 560, y: 120, color: "#2E8C8C" },
+  cooking:     { short: "Cooking",   x: 350, y: 305, color: "#E0A030" },
+  mario:       { short: "Mario",     x: 120, y: 490, color: "#D9603B" },
+  cars:        { short: "Beetles",   x: 350, y: 490, color: "#B8473F" },
+  birds:       { short: "Pigeons",   x: 580, y: 490, color: "#6F93BD" },
+  astronomy:   { short: "Astro",     x: 120, y: 675, color: "#5B4FB5" },
+  ufo:         { short: "UFO",       x: 350, y: 675, color: "#5C6F8C" },
+  haunted:     { short: "Haunted",   x: 580, y: 675, color: "#7B5EA7" },
+  connections: { short: "Links",     x: 235, y: 860, color: "#3F8F5C" },
+  vst:         { short: "Think Lab", x: 465, y: 860, color: "#C9A24B" }
+};
+
+/* Bridges between islands: ONE shared idea each. Every blurb comes from
+   real pages in the books (Connection maps / linked pages). */
+var LINKS = [
+  { a:"titanic", b:"ocean",   curve:-20, title:"Density",
+    text:"A ship, an iceberg and the ocean layers all follow ONE rule. Less dense floats on more dense." },
+  { a:"titanic", b:"cooking", curve:20,  title:"Density",
+    text:"Oil floats on water. A ship floats on the sea. Same rule, different size!" },
+  { a:"ocean",   b:"cooking", curve:-20, title:"Convection loops",
+    text:"Warm water rises in a simmering pot. The ocean moves warm and cold water in loops too. Same loop, giant size." },
+  { a:"mario",   b:"cooking", curve:20,  title:"Energy changes form",
+    text:"A stove flame and a Mario jump both change energy from one form into another." },
+  { a:"cooking", b:"cars",    curve:20,  title:"Heat has to go somewhere",
+    text:"A hot pan and a Beetle engine both lose heat to the air. The Beetle even blows air over its engine to cool it." },
+  { a:"cars",    b:"mario",   curve:-18, title:"Friction",
+    text:"Tyres grip the road because of friction. Mario slips on ice because there is less of it. Friction makes heat too!" },
+  { a:"cars",    b:"birds",   curve:-18, title:"Streamlining",
+    text:"A pigeon and a Beetle both have smooth, rounded shapes. Smooth shapes slide through air more easily." },
+  { a:"birds",   b:"haunted", curve:20,  title:"Who lives here?",
+    text:"Pigeons live in the Old Arcade too! Who eats what links the bird book to the haunted book." },
+  { a:"haunted", b:"ufo",     curve:-18, title:"Heat moves hot to cold",
+    text:"The cold spot in the Old Arcade and the cold of space follow the same heat rules." },
+  { a:"ufo",     b:"astronomy", curve:-18, title:"Sunlight",
+    text:"The UFO dome catches sunlight for power. That light came from a star! Astro shows how stars make it." }
+];
+
+var RANKS = [
+  { min: 0,    icon: "⚓", name: "Cabin Kid" },
+  { min: 0.08, icon: "⛵", name: "Deckhand" },
+  { min: 0.20, icon: "🧭", name: "Navigator" },
+  { min: 0.40, icon: "🔭", name: "First Mate" },
+  { min: 0.65, icon: "🎖️", name: "Captain" },
+  { min: 0.90, icon: "👑", name: "Admiral" }
+];
+
+var ISLAND_R = 58;
+var selectedLink = null;
+
 function loadConceptState(conceptId){
   try{
     var raw = localStorage.getItem("sketchbook-progress::" + conceptId);
@@ -314,10 +464,237 @@ function loadConceptState(conceptId){
   }catch(e){ return null; }
 }
 
-function renderGrid(){
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ---------- numbers: one pass over BOOKS ---------- */
+function computeStats(){
+  var out = { books: [], byId: {}, xp: 0, pagesDone: 0, pagesAll: 0, sumFrac: 0, islandsAll: 0, islandsWon: 0 };
+  BOOKS.forEach(function(book){
+    var s = { id: book.id, book: book, external: !!book.external, locked: !!book.locked,
+              n: 0, total: book.concepts ? book.concepts.length : 0, done: 0, started: 0, frac: 0, sum: 0 };
+    if(!s.external && !s.locked && book.concepts){
+      var expected = book.missionCount || 8;
+      book.concepts.forEach(function(c){
+        if(!c.file){ return; }
+        s.n++;
+        var st = loadConceptState(c.id);
+        var comp = (st && st.completed) ? st.completed.length : 0;
+        if(st){ out.xp += st.xp || 0; }
+        var f = Math.min(1, comp / expected);
+        s.sum += f;
+        if(f >= 1){ s.done++; } else if(comp > 0){ s.started++; }
+      });
+      s.frac = s.n ? s.sum / s.n : 0;
+      s.conquered = s.n > 0 && s.done === s.n;
+      s.visited = (s.done + s.started) > 0;
+      out.pagesDone += s.done; out.pagesAll += s.n; out.sumFrac += s.sum;
+      if(s.n > 0){ out.islandsAll++; if(s.conquered){ out.islandsWon++; } }
+    }
+    out.books.push(s); out.byId[book.id] = s;
+  });
+  out.frac = out.pagesAll ? out.sumFrac / out.pagesAll : 0;
+  return out;
+}
+
+/* ---------- Captain's log: rank + ship bar ---------- */
+function renderLog(st){
+  var rank = RANKS[0], next = null, i;
+  for(i = 0; i < RANKS.length; i++){ if(st.frac >= RANKS[i].min){ rank = RANKS[i]; next = RANKS[i + 1] || null; } }
+  document.getElementById("rank-icon").textContent = rank.icon;
+  document.getElementById("rank-name").textContent = rank.name;
+  var nx = document.getElementById("rank-next");
+  if(next){
+    var more = Math.max(1, Math.ceil(next.min * st.pagesAll - st.sumFrac));
+    nx.textContent = "Next rank: " + next.icon + " " + next.name + ". About " + more + " more page" + (more === 1 ? "" : "s") + "!";
+  }else{
+    nx.textContent = "You rule the whole sea! 👑";
+  }
+  var pct = Math.round(st.frac * 1000) / 10;
+  document.getElementById("sea-trail").style.width = pct + "%";
+  var ship = document.getElementById("sea-ship");
+  ship.style.left = "calc(" + pct + "% )";
+  document.getElementById("v-pages").textContent = "📄 " + st.pagesDone + " / " + st.pagesAll + " pages";
+  document.getElementById("v-islands").textContent = "🏝️ " + st.islandsWon + " / " + st.islandsAll + " islands conquered";
+  document.getElementById("total-all").textContent = st.pagesAll;
+}
+
+/* ---------- chart drawing helpers ---------- */
+function rng(seed){
+  var h = 1779033703 ^ seed.length, i;
+  for(i = 0; i < seed.length; i++){ h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+  return function(){
+    h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+function f1(n){ return Math.round(n * 10) / 10; }
+function blob(cx, cy, r, seed, k){
+  var rnd = rng(seed), N = 11, pts = [], i;
+  for(i = 0; i < N; i++){
+    var a = (i / N) * 2 * Math.PI + (rnd() - 0.5) * 0.25;
+    var rr = r * k * (0.84 + rnd() * 0.26);
+    pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  var d = "M" + f1(pts[0][0]) + "," + f1(pts[0][1]);
+  for(i = 0; i < N; i++){
+    var p0 = pts[(i - 1 + N) % N], p1 = pts[i], p2 = pts[(i + 1) % N], p3 = pts[(i + 2) % N];
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += "C" + f1(c1x) + "," + f1(c1y) + " " + f1(c2x) + "," + f1(c2y) + " " + f1(p2[0]) + "," + f1(p2[1]);
+  }
+  return d + "Z";
+}
+
+function chartPos(st){
+  /* books with no CHART entry get a spare island in a row at the bottom */
+  var pos = {}, spare = 0;
+  st.books.forEach(function(s){
+    if(s.locked){ return; }
+    if(s.n === 0 && !s.external){ return; }
+    var c = CHART[s.id];
+    if(c){ pos[s.id] = { short: c.short, x: c.x, y: c.y, color: c.color }; return; }
+    pos[s.id] = { short: s.book.title.split(/[:&]/)[0].slice(0, 10), x: 120 + (spare % 3) * 230, y: 1050 + Math.floor(spare / 3) * 185, color: "#6B7F94", spare: true };
+    spare++;
+  });
+  return pos;
+}
+
+function drawCompass(x, y){
+  var s = '<g transform="translate(' + x + ',' + y + ')" opacity=".85">' +
+    '<circle r="38" fill="#F6F0DC" stroke="#8a6f33" stroke-width="2"/>' +
+    '<circle r="30" fill="none" stroke="#8a6f33" stroke-width="1" stroke-dasharray="3 3"/>' +
+    '<path d="M0,-36 L7,0 L0,36 L-7,0Z" fill="#C9A24B" stroke="#8a6f33" stroke-width="1"/>' +
+    '<path d="M-36,0 L0,-7 L36,0 L0,7Z" fill="#E4C77C" stroke="#8a6f33" stroke-width="1"/>' +
+    '<path d="M0,-36 L7,0 L-7,0Z" fill="#D9603B"/>' +
+    '<text y="-42" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="16" fill="#0B2545">N</text>' +
+    '</g>';
+  return s;
+}
+
+function renderChart(st){
+  var pos = chartPos(st), H = 990, spareCount = 0, k;
+  for(k in pos){ if(pos[k].spare){ spareCount++; } }
+  if(spareCount){ H = 1050 + Math.ceil(spareCount / 3) * 185 - 40; }
+  var svg = document.getElementById("chart");
+  svg.setAttribute("viewBox", "0 0 700 " + H);
+
+  var h = '';
+  h += '<defs>' +
+    '<radialGradient id="sea" cx="50%" cy="40%" r="75%"><stop offset="0%" stop-color="#E3EFEF"/><stop offset="100%" stop-color="#C7DEE4"/></radialGradient>' +
+    '<pattern id="wavesP" width="70" height="46" patternUnits="userSpaceOnUse"><path d="M6,26 q9,-9 18,0 t18,0" fill="none" stroke="#9cc3cf" stroke-width="2" opacity=".7"/></pattern>' +
+    '</defs>';
+  h += '<rect width="700" height="' + H + '" fill="url(#sea)"/>';
+  h += '<rect width="700" height="' + H + '" fill="url(#wavesP)" opacity=".55"/>';
+  /* graticule lines like a real sea chart */
+  var gx, gy;
+  for(gx = 100; gx < 700; gx += 100){ h += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke="#8fb4c0" stroke-width="1" stroke-dasharray="2 8" opacity=".6"/>'; }
+  for(gy = 100; gy < H; gy += 100){ h += '<line x1="0" y1="' + gy + '" x2="700" y2="' + gy + '" stroke="#8fb4c0" stroke-width="1" stroke-dasharray="2 8" opacity=".6"/>'; }
+  h += '<rect x="8" y="8" width="684" height="' + (H - 16) + '" rx="10" fill="none" stroke="#8a6f33" stroke-width="2"/>';
+  h += drawCompass(72, H - 80);
+  h += '<text x="628" y="' + (H - 60) + '" font-size="40" text-anchor="middle">🐋</text>';
+
+  /* ---- bridges (drawn first, so islands sit on top) ---- */
+  var chips = '';
+  LINKS.forEach(function(L, idx){
+    var A = pos[L.a], B = pos[L.b];
+    if(!A || !B){ return; }
+    var sa = st.byId[L.a], sb = st.byId[L.b];
+    var open = (sa.external || sa.visited) && (sb.external || sb.visited);
+    var mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    var dx = B.x - A.x, dy = B.y - A.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var cx = mx + (-dy / len) * L.curve * 2, cy = my + (dx / len) * L.curve * 2;
+    var px = 0.25 * A.x + 0.5 * cx + 0.25 * B.x, py = 0.25 * A.y + 0.5 * cy + 0.25 * B.y;
+    var sel = (selectedLink === idx);
+    h += '<path d="M' + A.x + ',' + A.y + ' Q' + f1(cx) + ',' + f1(cy) + ' ' + B.x + ',' + B.y + '" fill="none" ' +
+         (open ? 'stroke="#C9A24B" stroke-width="7" stroke-linecap="round" opacity=".95"' : 'stroke="#6f8f9c" stroke-width="4" stroke-dasharray="3 11" stroke-linecap="round" opacity=".75"') + '/>';
+    chips += '<g class="route-hit" data-route="' + idx + '" tabindex="0" role="button" aria-label="' + esc(L.title) + ' bridge between ' + esc(pos[L.a].short) + ' and ' + esc(pos[L.b].short) + (open ? ', built' : ', not built yet') + '">' +
+      '<circle cx="' + f1(px) + '" cy="' + f1(py) + '" r="34" fill="transparent"/>' +
+      '<circle class="chip" cx="' + f1(px) + '" cy="' + f1(py) + '" r="' + (sel ? 20 : 17) + '" fill="' + (open ? '#FFF6D6' : '#F3EEE1') + '" stroke="' + (open ? '#C9A24B' : '#6f8f9c') + '" stroke-width="' + (sel ? 5 : 3) + '"/>' +
+      '<text x="' + f1(px) + '" y="' + f1(py + 6) + '" text-anchor="middle" font-size="' + (sel ? 21 : 18) + '"' + (open ? '' : ' opacity=".6"') + '>🔗</text></g>';
+  });
+  h += chips.length ? '' : '';
+
+  /* ---- islands ---- */
+  var islands = '';
+  st.books.forEach(function(s){
+    var P = pos[s.id];
+    if(!P){ return; }
+    var R = ISLAND_R, cx = P.x, cy = P.y;
+    var shape = blob(cx, cy, R, s.id, 1), halo = blob(cx, cy, R, s.id, 1.2);
+    var frac = s.external ? 0 : s.frac;
+    var started = !s.external && s.visited;
+    var won = !!s.conquered;
+    var fillH = 2.5 * R * frac, fillY = cy + 1.25 * R - fillH;
+    var label = s.external ? 'Visit Astronomy sketchbook' : (s.done + ' of ' + s.n + ' pages done' + (won ? ', conquered' : ''));
+    var attrs = s.external
+      ? 'data-external="' + esc(s.book.externalUrl) + '"'
+      : 'data-island="' + s.id + '"';
+    islands += '<g class="island" ' + attrs + ' tabindex="0" role="button" aria-label="' + esc(P.short + ' island: ' + label) + '">';
+    islands += '<path d="' + halo + '" fill="#B7D6DE" opacity=".6"/>';
+    islands += '<path class="coast" d="' + shape + '" fill="' + ((started || won || s.external) ? '#F1E8CB' : '#E6E0CF') + '" stroke="' + (won ? '#C9A24B' : (started || s.external ? '#8a6f33' : '#8d9aa0')) + '" stroke-width="' + (won ? 7 : 3.5) + '"' + ((started || won || s.external) ? '' : ' stroke-dasharray="7 6"') + '/>';
+    if(s.external){
+      islands += '<path d="' + shape + '" fill="' + P.color + '" opacity=".28"/>';
+    }else if(frac > 0){
+      islands += '<clipPath id="cp-' + s.id + '"><path d="' + shape + '"/></clipPath>';
+      islands += '<rect x="' + (cx - 1.4 * R) + '" y="' + f1(fillY) + '" width="' + (2.8 * R) + '" height="' + f1(fillH + 4) + '" fill="' + P.color + '" opacity=".85" clip-path="url(#cp-' + s.id + ')"/>';
+      islands += '<path d="' + shape + '" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>';
+      /* progress ring: the coastline gets painted in as pages are finished */
+      if(!won){
+        islands += '<path d="' + shape + '" pathLength="100" fill="none" stroke="' + P.color + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + f1(Math.max(1.5, frac * 100)) + ' 100"/>';
+      }
+    }
+    islands += '<text x="' + cx + '" y="' + (cy - 8) + '" text-anchor="middle" font-size="40"' + ((started || won || s.external) ? '' : ' opacity=".5"') + '>' + s.book.icon + '</text>';
+    /* name pill */
+    var nm = P.short, w = Math.max(70, nm.length * 12 + 20);
+    islands += '<rect x="' + f1(cx - w / 2) + '" y="' + (cy + 14) + '" width="' + w + '" height="28" rx="14" fill="#F8F3E4" stroke="#8a6f33" stroke-width="1.6" opacity=".96"/>';
+    islands += '<text x="' + cx + '" y="' + (cy + 34) + '" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="19" fill="#0B2545">' + esc(nm) + '</text>';
+    /* count pill */
+    var ct = s.external ? 'Open ↗' : (s.done + ' / ' + s.n), cw = Math.max(58, ct.length * 10 + 18);
+    islands += '<rect x="' + f1(cx - cw / 2) + '" y="' + (cy + 44) + '" width="' + cw + '" height="22" rx="11" fill="#0B2545" opacity=".92"/>';
+    islands += '<text x="' + cx + '" y="' + (cy + 60) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#F6E7B0">' + ct + '</text>';
+    if(won){
+      islands += '<g class="flag-wave"><text x="' + (cx + 34) + '" y="' + (cy - 42) + '" font-size="32">🚩</text></g>';
+    }else if(!started && !s.external){
+      islands += '<text x="' + (cx - 40) + '" y="' + (cy - 42) + '" font-size="30" opacity=".9">☁️</text>';
+    }
+    islands += '</g>';
+  });
+  h += islands + chips;
+
+  svg.innerHTML = h;
+}
+
+/* ---------- Bridge card ---------- */
+function renderLinkCard(st){
+  var box = document.getElementById("linkcard");
+  if(selectedLink === null || !LINKS[selectedLink]){
+    box.innerHTML = '<p class="lk-hint">👆 Tap a 🔗 on the chart to see how two islands share ONE idea.<br>The 🔗 Links and 🧠 Think Lab islands connect them ALL.</p>';
+    return;
+  }
+  var L = LINKS[selectedLink], sa = st.byId[L.a], sb = st.byId[L.b];
+  var open = (sa.external || sa.visited) && (sb.external || sb.visited);
+  var need = [];
+  if(!(sa.external || sa.visited)){ need.push(sa.book.icon + " " + sa.book.title); }
+  if(!(sb.external || sb.visited)){ need.push(sb.book.icon + " " + sb.book.title); }
+  var btn = function(s){
+    if(s.external){ return '<a href="' + esc(s.book.externalUrl) + '">' + s.book.icon + ' Visit ' + esc(CHART[s.id].short) + ' ↗</a>'; }
+    return '<button type="button" data-go="' + s.id + '">' + s.book.icon + ' Go to ' + esc(CHART[s.id].short) + ' ↓</button>';
+  };
+  box.innerHTML =
+    '<p class="lk-title">🔗 ' + esc(L.title) + '</p>' +
+    '<p class="lk-pair">' + sa.book.icon + ' ' + esc(CHART[L.a].short) + '  ↔  ' + sb.book.icon + ' ' + esc(CHART[L.b].short) + '</p>' +
+    '<p>' + esc(L.text) + '</p>' +
+    (open ? '<p class="lk-status ok">🌉 Bridge built! You have visited both islands.</p>'
+          : '<p class="lk-status wait">🚧 Bridge not built yet. Visit: ' + esc(need.join(" and ")) + '</p>') +
+    '<div class="lk-go">' + btn(sa) + btn(sb) + '</div>';
+}
+
+/* ---------- Book list (the original accordion, now with progress bars) ---------- */
+function renderGrid(st){
   var grid = document.getElementById("book-grid");
+  var wasOpen = {};
+  Array.prototype.forEach.call(grid.querySelectorAll("details[data-book]"), function(d){ if(d.open){ wasOpen[d.getAttribute("data-book")] = true; } });
   grid.innerHTML = "";
-  var totalXp = 0, totalDone = 0;
 
   BOOKS.forEach(function(book){
     if(book.external){
@@ -351,52 +728,125 @@ function renderGrid(){
       return;
     }
 
-    // active, expandable book
-    var doneCount = 0;
+    var s = st.byId[book.id];
+    var expectedMissions = book.missionCount || 8;
     var listItems = book.concepts.map(function(c){
       if(!c.file){
         return '<li><span class="locked-row"><span class="status">🔒</span>' + c.label + ' <span style="margin-left:auto;font-size:12px;">coming soon</span></span></li>';
       }
       var state = loadConceptState(c.id);
-      var expectedMissions = book.missionCount || 8;
-      var isDone = state && state.completed && state.completed.length === expectedMissions;
-      if(state){ totalXp += state.xp || 0; }
-      if(isDone){ doneCount++; totalDone++; }
-      var icon = isDone ? "✅" : (state ? "🟡" : "⬜");
+      var comp = (state && state.completed) ? state.completed.length : 0;
+      var isDone = comp >= expectedMissions;
+      var icon = isDone ? "✅" : (comp > 0 ? "🟡" : "⬜");
       return '<li><a href="' + c.file + '"><span class="status">' + icon + '</span>' + c.label + '</a></li>';
     }).join("");
 
-    var builtCount = book.concepts.filter(function(c){ return c.file; }).length;
-    var totalCount = book.concepts.length;
+    var builtCount = s.n, totalCount = s.total;
+    var pctW = Math.round(s.frac * 100);
+    var color = (CHART[book.id] && CHART[book.id].color) || "#3F8F5C";
 
     var details = document.createElement("details");
     details.className = "book";
+    details.setAttribute("data-book", book.id);
+    if(wasOpen[book.id]){ details.open = true; }
     details.innerHTML =
       '<summary>' +
         '<div class="book-head">' +
           '<span class="book-icon">' + book.icon + '</span>' +
           '<div><p class="book-title">' + book.title + '</p><p class="book-sub">' + book.subtitle + '</p></div>' +
-          '<span class="book-progress">' + doneCount + '/' + builtCount + ' built' + (totalCount > builtCount ? ' · ' + (totalCount - builtCount) + ' more soon' : '') + '</span>' +
+          '<span class="book-progress">' + (s.conquered ? '🚩 ' : '') + s.done + '/' + builtCount + ' done' + (totalCount > builtCount ? ' · ' + (totalCount - builtCount) + ' more soon' : '') + '</span>' +
           '<svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>' +
         '</div>' +
+        '<div class="mini-bar" aria-hidden="true"><span style="width:' + pctW + '%;background:' + color + '"></span></div>' +
       '</summary>' +
       '<ul class="concept-list">' + listItems + '</ul>';
     grid.appendChild(details);
   });
-
-  document.getElementById("total-xp").textContent = totalXp;
-  document.getElementById("total-done").textContent = totalDone;
-
-  var galleryCount = 0;
-  for(var i = 0; i < localStorage.length; i++){
-    var k = localStorage.key(i);
-    if(k && k.indexOf("sketchbook-gallery::") === 0){ galleryCount++; }
-  }
-  document.getElementById("gallery-count").textContent = galleryCount;
-  document.getElementById("gallery-plural").textContent = galleryCount === 1 ? "" : "s";
 }
 
-renderGrid();
+function openBook(id){
+  var d = document.querySelector('details[data-book="' + id + '"]');
+  if(!d){ return; }
+  d.open = true;
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(d.scrollIntoView){ d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+  d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash");
+}
+
+/* ---------- little celebration when a new island is conquered ---------- */
+var toastTimer = null;
+function celebrate(st){
+  try{
+    var key = "sketchbook-hub-conquered";
+    var raw = localStorage.getItem(key);
+    var cur = st.books.filter(function(s){ return s.conquered; }).map(function(s){ return s.id; });
+    var first = (raw === null);
+    var seen = first ? cur : (JSON.parse(raw) || []);
+    var fresh = cur.filter(function(id){ return seen.indexOf(id) < 0; });
+    localStorage.setItem(key, JSON.stringify(cur));
+    if(fresh.length){
+      var s = st.byId[fresh[0]];
+      var t = document.getElementById("badge-toast");
+      t.textContent = "🚩 You conquered " + (CHART[s.id] ? CHART[s.id].short : s.book.title) + " Island!";
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 4500);
+    }
+  }catch(e){}
+}
+
+function renderAll(){
+  var st = computeStats();
+  renderGrid(st);
+  renderLog(st);
+  renderChart(st);
+  renderLinkCard(st);
+
+  document.getElementById("total-xp").textContent = st.xp;
+  document.getElementById("total-done").textContent = st.pagesDone;
+
+  var galleryCount = 0;
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf("sketchbook-gallery::") === 0){ galleryCount++; }
+    }
+  }catch(e){}
+  document.getElementById("gallery-count").textContent = galleryCount;
+  document.getElementById("gallery-plural").textContent = galleryCount === 1 ? "" : "s";
+  celebrate(st);
+}
+
+/* ---------- taps ---------- */
+(function(){
+  var chart = document.getElementById("chart");
+  function handle(target){
+    var node = target.closest ? target.closest("[data-island],[data-route],[data-external]") : null;
+    if(!node){ return; }
+    if(node.hasAttribute("data-external")){ window.location.href = node.getAttribute("data-external"); return; }
+    if(node.hasAttribute("data-route")){
+      selectedLink = parseInt(node.getAttribute("data-route"), 10);
+      var st = computeStats(); renderChart(st); renderLinkCard(st);
+      var c = document.getElementById("linkcard");
+      if(c.scrollIntoView){ c.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+      return;
+    }
+    openBook(node.getAttribute("data-island"));
+  }
+  chart.addEventListener("click", function(e){ handle(e.target); });
+  chart.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); handle(e.target); }
+  });
+  document.getElementById("linkcard").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-go]") : null;
+    if(b){ openBook(b.getAttribute("data-go")); }
+  });
+  window.addEventListener("pageshow", function(ev){ if(ev.persisted){ renderAll(); } });
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ renderAll(); } });
+})();
+
+renderAll();
+
 </script>
 
 </body>
